@@ -34,6 +34,7 @@
         { name: 'Aiden Goertz' },
         { name: 'N P Burley' },
         { name: 'Westley Bryce' },
+        { name: 'Connor Burns' },
       ],
     },
     {
@@ -119,6 +120,12 @@
       subsession_id: 90337365, race_name: 'Autodromo Nazionale Monza',
       penalties: [
         { time: 5, name: 'Matt Mosby' },
+      ],
+    },
+    { subsession_id: 90666394, race_name: 'Mount Panorama Circuit',
+      penalties: [
+        { time: 5, name: 'Connor Burns'},
+        { time: 5, name: 'Rich Minkler' },
       ],
     },
   ],
