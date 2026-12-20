@@ -48,6 +48,7 @@ nav .container {
     display: flex;
     gap: 2rem;
     justify-content: center;
+    align-items: center; /* Add this to align items vertically in the navbar */
 }
 
 nav a {
@@ -60,6 +61,7 @@ nav a {
     letter-spacing: 0.5px;
     position: relative;
     overflow: hidden;
+    text-align: center; /* Add this to ensure text is centered inside the link box */
 }
 
 nav a::before {
@@ -275,7 +277,7 @@ nav a.active::after {
             font-size: 0.9rem;
         }
 
-        @media (max-width: 768px) {
+@media (max-width: 768px) {
             h1 {
                 font-size: 2rem;
             }
@@ -293,9 +295,12 @@ nav a.active::after {
                 padding: 0 1rem;
             }
 
+            /* Cleaned up and combined nav container rule */
             nav .container {
                 flex-direction: column;
                 gap: 0.5rem;
+                justify-content: center;
+                align-items: center; /* Completely centers the stacked text on mobile */
             }
 
             .features-grid {
@@ -316,155 +321,129 @@ nav a.active::after {
 </header>
 <nav>
         <div class="container">
-            <a href="index.html">Home</a>
-            <a href="rules.html">Competition Rules</a>
-			<a href="driverratings.html">Driver Ratings</a>
-			<a href="2026-porsche-cup.html">2026 Porsche Cup Season</a>
-			<a href="application.html">Driver Application</a>
-        </div>
+        <a href="index.html">Home</a>
+        <a href="rules.html" class="active">Competition Rules</a>
+        <a href="driverratings.html">Driver Ratings</a>
+        <a href="current.html">Current Season</a>
+        <a href="podium.html">Past Season Champions</a>
+        <a href="application.html">Driver Application</a>
+    </div>
     </nav>
 
     <main>
-        <h2 style="margin-top: 0;">DRIVER CONDUCT POLICY</h2>
+        <h2 style="margin-top: 0;">1. DRIVER CONDUCT POLICY</h2>
         
-        <p>The GPT League strives to be the ultimate competitive experience for its members. However, a culture of respect, sportsmanship, and professionalism is core to that experience. All rules and restrictions found in the iRacing sporting code apply to the league unless specifically stated otherwise.</p>
+        <p>The GPT is built on a foundation of respect, sportsmanship, and professionalism -- on and off the track. All rules and restrictions found in the iRacing Sporting Code apply unless specifically stated otherwise.</p>
 
-        <p>Some concrete expectations for how respect, sportsmanship, and professionalism is demonstrated on and off the track include:</p>
+        <p>Members are expected to:</p>
 
         <ul>
-            <li><strong>Clear Communication:</strong> Express your ideas and opinions clearly and respectfully. Use appropriate language and tone. Profanity of any kind is not acceptable.</li>
+            <li><strong>Communicate</strong> clearly and respectfully. Profanity is not accepted and is filtered on Discord.</li>
             
-            <li><strong>Conflict Resolution:</strong> Approach conflicts with a constructive mindset. Seek to resolve disagreements through open dialogue and finding common ground rather than escalating the situation. Very few incidents are 100% the fault of one party. Apologies flowing both directions is role model behavior regardless of fault.</li>
+            <li><strong>Resolve conflicts</strong>  constructively. Apologies often need to flow both ways.</li>
             
-            <li><strong>Courtesy:</strong> Practice common courtesies such as saying "please" and "thank you." Basic acts of courtesy show respect for others' presence and contributions.</li>
+            <li> Practice basic <strong>courtesy</strong>.</li>
             
-            <li><strong>Respect for Diversity:</strong> Embrace and respect the diversity of backgrounds, opinions, and cultures. Treat everyone with fairness and dignity, regardless of their differences.</li>
+            <li> Embrace and <strong>respect the diversity</strong> of backgrounds, opinions, and cultures that exist within the membership.</li>
         </ul>
 
         <div class="warning">
-            <strong>Warning:</strong> Violations of the Driver Conduct Policy will result in one warning, followed by escalating consequences up to and including removal from the league.
+            <strong>Warning:</strong> Violations of the Driver Conduct Policy will result in one warning, followed by escalating consequences up to and including removal from the league at the sole discretion of the league Board of Directors.
         </div>
 
-        <div class="danger">
-            <strong>Immediate Disqualification:</strong> Intentional wrecking is expressly prohibited and will result in immediate disqualification from an event and removal from the league.
-        </div>
+		<h2>2. GLOSSARY OF TERMS</h2>
+		
+		<p><strong>Lane -- </strong> Determined by teh car ahead. Staying in your lane means maintaining sufficient front-to-rear overlap such that the trailing car could not drive past the car ahead without contact. </p>
 
-        <h2>RACE STARTS</h2>
+		<p><strong>Material Damage -- </strong> Damage that noticeably affects the performance of the vehicle or results in required repairs (may or may not include a meatball flag). </p>
 
-        <p>For events with <strong>standing starts</strong>, the race starts when the green flag waves. There are no other restrictions.</p>
+		<p><strong>Overlap -- </strong> Any portion of two vehicles are aligned such that they cannot occupy the same lateral space on track without contact. </p>
+		
+		<p><strong>Straight -- </strong> Any section of track where competitors travel in a straight line for a significant distance, and any curved section where there is more than one line drivers take without lifting under normal circumstances (e.g., the banking at Daytona qualifies as a straight; the Kink at Road America does not). </p>
+		
+		<p><strong>Turn-In Point -- </strong> The point at which a driver meaningfully changes direction toward the apex on their racing line, typically a few frames after the onboard camera shows steering input begins. Early or lazy turn-ins do not define the turn-in point and cannot be used to deny a trailing driver the opportunity to establish position. Where there is debate, the turn-in points from other laps for the same drivers, or the top three qualifying drivers, can be used to establish the standard. </p>
 
-        <p>For events with <strong>rolling starts</strong>, the race starts when the green flag waves. Drivers are expected to stay in their lane (stay behind the car ahead) until green. It is recommended that drivers maintain at least a half-car gap between them and the car ahead until green. Drivers who fail to follow this recommendation are taking avoidable risk for lap 1 incidents and this will be considered in any IRRs.</p>
+        <h2>3. RACE STARTS</h2>
 
-        <h2>Passing & On-Track Behavior</h2>
+        <p><strong>RS-1 Standing Starts</strong> The race starts when the green flag waves. No other restrictions apply.</p>
+
+        <p><strong>RS-2 Rolling Starts</strong> The race starts when the green flag waves. Drivers must stayin their lane (see Glossary) until the green flag. Drivers should maintain at least a half-car gap tot he car ahead until green. Drivers who close this gap unnecessarily are assuming avoidable risk, and this will be considered in any incident reviews.</p>
+
+        <h2>4. PASSING AND POSITIONING</h2>
 
         <ul>
-            <li>The driver in front has the right to choose any line at any section of the track. The driver in front loses this right when an overtaking driver achieves axle-to-axle overlap (front axle to rear axle). At this point, drivers are in "side-by-side" position and both have to give each other room to race fairly on the racing surface. <em>Note: On straights, any overlap constitutes a "side-by-side" position and drivers must leave each other room.</em></li>
+            <p><strong>PP-1</strong> While their position is uncontested, the driver ahead has the right to choose any line within track liits, subject to the rules of this section. Position becomes contested the moment any overlap eists between cars, at which point the obligations of both drivers are defined by whether position has been achieved:
+			
+			<li style="margin-left: 0.5in;"><strong>Straights:</strong> Any overlap constitutes position. Both drivers must give each other sufficient room to race fairly on the racing surface.</li>
+			
+			<li style="margin-left: 0.5in;"><strong>Corners:</strong> Axle-to-axle overlap (front axle to rear) is required to constitute position, assessed at the turn-in point. A passing driver who has not achieved this overlap by the turn-in point must yield to the car ahead or risk penalty for any contact or displacement of the lead driver's line.</li>
+			
+			<p>The lead car's right to a line does not license aggressive, sudden, or reactive movements--those are governed by PM-2, PM-3, and PM-4. Lead drivers are reminded that <strong> avoiding contact is always preferable to asserting a line as though the trailing car does not exist.</strong> A lead driver who is forced to move off the racing line to avoid contact with a trailing car that did not achieve position may submit an IRR even if no contact occurred. Close calls will be credited to the overtaking driver (as in baseball the "tie goes to the runner").</li>
 
-            <li>Defending is allowed and accepted as one move by the driver in front. Drivers are not allowed to move to defend if there is any overlap between cars. Note that following a racing line into a corner is not considered defending (unless the cars are deemed side-by-side, in which case racing room must be provided).</li>
+            <p><strong>PP-2</strong> One defensive move is permitted, but must be made before braking. A driver may not move to defend once any overlap exists between cars. Following the natural racing line into a corner is not considered a defensive move -- unless the cars are side-by-side, in which case racing room must be provided.
 
-            <li>Both the passing driver and the driver being passed are responsible for fair racing during the pass.</li>
+            <p><strong>PP-3</strong> Both the passing driver and the driver being passed share responsibility for fair and clean racing during a pass attempt.
 
-            <li>Passing attempts when going into a turn are where most avoidable incidents happen. The preferred racing line through most corners is usually very narrow and sometimes it will be impossible for two cars to negotiate tight corners side-by-side at full speed. For each corner, the right to the preferred racing line is decided at the turn-in point. A driver attempting to pass at corner entry has to be in a side-by-side position, as defined in Rule 1 of this section, at the turn-in point to have a right to enter the corner side-by-side. If not, they must back off and give way to the driver up front.</li>
-
-            <li>Dive Bombing is a high-risk maneuver and is therefore highly discouraged. Incidents resulting from a failed dive bomb attempt are subject to harsher penalties (see LPS system below). Dive bombs can be penalized even if no contact occurs, such as if the driver ahead recognizes the move and is able to take avoiding action.</li>
-
-            <li>Brake checking, unnecessary slowing through a corner (lingering at or near apex to block other drivers), punting, bump-passing, cutting-off/chopping are all deemed deliberate and unsportsmanlike actions whether there is contact or not, and subject to penalty.</li>
-
-            <li>Blocking is not allowed and subject to a penalty. Moving under braking is considered blocking.</li>
-
-            <li>Weaving to break a draft is only allowed within the "one move" rule (see Rule 2). Excessive weaving to break a draft is considered blocking and subject to penalty.</li>
-
-            <li>Out-of-control or spinning drivers must lock their brakes until fully stopped and are ready to move once again under control. This is a racing safety measure as it makes it easier for other drivers to predict the movements of the car out of control/spinning. Failure to do so is subject to penalty.</li>
-
-            <li>Drivers who go off track limits but can keep their cars under control are responsible for rejoining the racing surface in a safe manner by slowing down and/or waiting for traffic to clear. Rejoins should be done parallel to the track surface whenever possible. Drivers that find themselves blocking any portion of the track should: 1) Hold position until there is a sufficient gap in traffic, 2) Try to move off the racing line, if applicable, 3) Rejoin the track safely. Failure to follow any of the three steps above may merit an unsafe rejoin penalty.</li>
-
-            <li>Flashing of lights is permitted to either signal an impending pass or that way will be given for a pass by a faster driver. The flashing can not be more than 3 flashes or longer than 2 seconds.</li>
-
-            <li>Drivers who receive a blue flag must facilitate a pass on one of the next three straights or within 30 seconds, whichever comes first, once the faster car has achieved a gap of 1 second or less. While blue flags do not absolve the faster car from the responsibility to get by safely, blue flag passes should be facilitated on straights with the car ahead lifting off the throttle as much or little as necessary so that the pass is completed before the turn-in point for the next corner. Drivers who fail to attempt to facilitate a pass within this window or manner will receive an automatic 10 second post-race penalty. This is a zero tolerance issue. <em>Note: When two or more drivers are battling for position and receive a blue flag, the timer to facilitate the pass starts when the battling cars have no overlap with each other.</em></li>
-
-            <li>In pit lane, cars on the faster lane have right-of-way. Cars coming out of their pit box should wait or delay their move to the fast lane if there is going to be an overlap between cars.</li>
         </ul>
 
-        <h2>Incident Review Request (IRR) Guidelines, Penalties, and Processes</h2>
-
-        <p>Incidents can be requested for review if they result in material damage or time loss or loss of control. Only involved drivers or league admins can submit a request.</p>
+		<h2>5. PROHIBITED MANUEVERS</h2>
 
         <ul>
-            <li>All Incidents will be reviewed by three to five fellow members, and penalties will be assigned by a majority ruling.</li>
+            <p><strong>PM-1 Deliberate Contact --</strong> Any deliberate attempt to make contact with another car is prohibited. Where contact is deemed malicious and intentional, violations will result in immediate DQ and removal from the league.
+			
+            <p><strong>PM-2 Dive Bombing --</strong> A high-risk, low-probability pass attempt on the inside in a braking zone where the trailing driver fails to make the apex or leaves the other driver insufficient room through the corner (as defined by PP-1), resulting in contact or forcing evasive action. A pass executed cleanly and in control without these characteristics is not a dive bomb, regardless of the timing of braking. A dive bomb can be penalized even if no contact occurs, for example if the driver ahead only avoids contact by taking evasive action.
+
+            <p><strong>PM-3 Blocking</strong> Changing the racing line or weaving as a defensive reaction to impede the car behind. The one-move defending rule (PP-2) applies. Any change of line initiated after braking has begun is considered blocking and subject to penalty.
+
+            <p><strong>PM-4 Cutting Off or Chopping --</strong> Even where the lead car is entitlted to a line (see PP-1 and PP-2), sudden or aggressive line changes made in close proximity to a nearby or following car are prohibited. The right to a line does not extend to exercising it in a manner that creates unnecessary risk to drivers. This includes scenarios where drivers take different lines through a corner intentionally (such as single or double-apexes) or if a driver makes an error that takes them off line. 
+
+            <p><strong>PM-5 Weaving</strong> Weaving is permitted provided it does not violate PM-3 or any other rule. Weaving that constitutes a defensive maneuver is subject to the blocking rules.
+
+        </ul>
+		
+		<h2>6. LOSS OF CONTROL, OFF-TRACK & REJOINS</h2>
+
+        <ul>
+            <p><strong>OR-1 Loss of Control --</strong> Out-of-control or spinning drivers must lock their brakes and remain stationary until they are ready to move again under full control. This makes car movements more predictable for other drivers. Failure to do so is subject to penalty.
+			
+            <p><strong>OR-2 Off-Track Rejoins --</strong> Drivers who go off track are responsible for rejoining safely -- parallel to the track surface and after waiting for a sufficient gap in traffic. Drivers whose cars are blocking any portion of the track should hold position until it is safe to move off the racing line before rejoining. Drivers on track are not obligated to yield to a rejoining car. Failure to rejoin safely will result in an unsafe rejoin penalty.
+
+            <p><strong>OR-3 Pit Lane Re-Entry --</strong> Drivers exiting the pit lane must wait for a sufficient gap in traffic before merging onto the racing surface and must not impede the racing line. Drivers on track are not obligated to yield to a car exiting the pits, but should allow room if able. Failure to re-enter safely will result in an unsafe rejoin penalty. A driver who fails to reasonably accomodate a car coming out of pit lane may also be penalized.
+
+        </ul>
+		
+		<h2>7. FLAGS AND SIGNALS</h2>
+
+        <ul>
+            <p><strong>FS-1 Flashing Lights --</strong> Flashing lights is permitted to signal an impending pass or to indicate that a pass will be yielded to a faster driver. Excessive flashing or the use of flashing to distract or otherwise agitate another driver will be penalized as unsportsmanlike at the discretion of the league administrators.
+			
+            <p><strong>FS-2 Blue Flags --</strong> Blue flags are a zero-tolerance issue.
+			
+			<ul>
+			<li><strong>Trigger:</strong> The obligation begins when the faster car achieves a relative gap of 1 second or less. Where two or more lapped cars are in close proximity to one another, the timer starts once they are no longer running side-by-side.</li>
             
-            <li>The GPT does not currently employ live race control.</li>
-            
-            <li>Drivers found at fault for incidents will receive license points (LPs) according to the License Point System (LPS). Each license point also comes with a 5-second time penalty, added to the final standings of the race where it was earned. This includes penalties received during a Heat.</li>
-            
-            <li>Additional penalties earned through the LPS must be served in the next race in which the penalized driver competes. Drivers cannot serve multiple penalties in the same race. In such cases, the most severe penalty must be served first.</li>
-            
-            <li>The incident review teams will be asked evaluate incidents through a lens of risk and responsibility. Drivers who take risks that are inconsistent with smart racecraft are more likely to be held responsible for an incident.</li>
-            
-            <li>Drivers are encouraged to "right wrongs" in-race if possible to mitigate potential post-race penalties.</li>
+			<li><strong>Obligation:</strong> The lapped driver must facilitate a pass within the next 3 dstraights or 30 seconds (whichever comes first) by lifting sufficiently to allow the pass to be completed before the next turn-in point.
+
+			<li><strong>Shared Responsibility:</strong> Blue flags do not absolve the faster car of the responsibility to complete the pass safely. The lapped driver must recognie they are not in competition with the faster car -- facilitation is an act of respect for the integrity of the race.
+
+			<li><strong>Penalty:</strong> Failure to facilitate a pass within the required window results in an automatic 10-second post-race time penalty.
+
         </ul>
+		
+        <h2>8. INCIDENT REVIEW & PENALTIES</h2>
 
-        <h2>License Point System</h2>
+        <p>Incidents may be submitted for reivew if they result in material damage and/or time loss. Only involved drivers or league administrators may submit a request.</p>
 
-        <p>Drivers earn <strong>-0.5 LPs</strong> for clean races.</p>
+        <p>All incidents are reviewed by three to five members of the Incident Review Team (IRT), which is composed of respected league drivers and non-drivers. Penalties are assigned by a majority ruling and posted transparently upon completion. The GPT league does not currently employ live race control.</p>
 
-        <p>Drivers receive <strong>0 LPs</strong> for incidents deemed to be racing incidents or unavoidable contact, or cases where a driver or drivers suffer the consequences of their bad decisions immediately and without affecting any other cars.</p>
+		<p>The IRT evaluates incidents through a lens or risk and responsibility as defined by these rules. Drivers who take risks inconsistent with sound racecraft are more likely to be held responsible for an incident. Drivers are encouraged to "right wrongs" during the race where possible, and this may mitigate post-race penalties.
 
-        <p>Drivers receive <strong>1 LP</strong> for:</p>
+        <h2>9. LICENSE POINT SYSTEM</h2>
 
-        <ul>
-            <li>Any incident that causes a loss of control (time loss) or material damage to another driver (who is not also found at fault).</li>
-            <li>Forcing a driver off track (four wheels off), even if no contact occurs.</li>
-            <li>Unsafe rejoins.</li>
-            <li>Receiving an iRacing DQ for incident limits.</li>
-            <li>Receiving one or more LPS in three consecutive events.</li>
-        </ul>
+        <p>The league has decided to suspend use of the license point system at this time. Instead, repeat offenders may receive additional penalties at the sole discretion of the league admins.</p>
 
-        <p>Drivers may receive an <strong>additional license point</strong> for:</p>
-
-        <ul>
-            <li>An incident as described above that is deemed to be especially reckless or ill-advised (such as a failed dive bomb or creating a completely avoidable incident).</li>
-            <li>Repeat violations of the Driver Conduct Policy</li>
-        </ul>
-
-        <h3>RACE STARTS / LAP 1</h3>
-
-        <div class="info">
-            Incidents that occur on Lap 1 are subject to an additional <strong>0.5 LPS</strong>. Drivers who demonstrate patterns of Lap 1 incidents may be subject to additional penalties at the discretion of the Incident Review Team.
-        </div>
-
-        <p>The LPS is a persistent system, meaning there is no reset even across seasons. The only way to effectively lower your LPS is to participate in events and complete them cleanly.</p>
-
-        <h3>PENALTIES FOR ACCUMULATING LPS</h3>
-
-        <p>The first time a driver crosses these thresholds, they incur the following additional penalties:</p>
-
-        <ul>
-            <li><strong>4 or more LPS</strong> - Driver may not participate in qualifying / must start from the back of the grid</li>
-            <li><strong>6 or more LPS</strong> - Driver may not participate in qualifying and must start from the pits</li>
-            <li><strong>8 LPS</strong> - Driver will be removed from the league</li>
-        </ul>
-
-        <h2>Definitions</h2>
-
-        <ul>
-            <li><strong>Overlap</strong> means any portion of the vehicles are in line such that they cannot occupy the same space on track without creating contact.</li>
-
-            <li><strong>The Turn-In Point</strong> is defined as the prevailing point at which drivers in the event initiate steering into the corner. When needed, the turn-in point of the Top 3 qualifying drivers will be used to establish the standard if there is any debate as to the turn-in point for a particular corner.</li>
-
-            <li><strong>Dive Bombing</strong> is an overtake attempt defined by iRacing as trying to out-brake your opponent from a car length (or more) away. Often the attempting car is out of control and the driver ahead does not expect it, resulting in contact at turn-in.</li>
-
-            <li><strong>Cutting-Off / Chopping</strong> is defined as any aggressive or sudden change of racing line in close proximity to the following car.</li>
-
-            <li><strong>Blocking</strong> is defined as changing the racing line or weaving as a defensive maneuver (in reaction to and with the intent to impede the car behind)</li>
-
-            <li><strong>Moving Under Braking</strong> is defined as any car that changes its line through the corner after entering the braking zone</li>
-
-            <li><strong>A straight</strong> is defined as any section of the race track in which the competitors travel in a straight line for any significant time, and also includes any curved sections of track where there is more than one line the cars take without lifting under normal circumstances (eg: the banking at Daytona is a straight, the kink at Road America is not).</li>
-
-            <li><strong>Material Damage</strong> is defined as damage that noticeably affects the performance of the vehicle or results in required repairs (may or may not include a meatball flag)</li>
-
-            <li><strong>A lane</strong> is determined by the car ahead. Staying in your lane means maintaining some front-car to trailing-car overlap such that the car behind could not drive past the car ahead without contact.</li>
-        </ul>
+     
+      
     </main>
 
     <footer>

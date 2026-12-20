@@ -26,82 +26,84 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
 
-nav {
-    background: linear-gradient(to right, #0a0a0a 0%);
-    padding: 1rem 0;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-    position: relative;
-}
+        nav {
+            background: linear-gradient(to right, #0a0a0a 0%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: relative;
+        }
 
-nav::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(to right, transparent, #c3f73a, transparent);
-    opacity: 0.6;
-}
+        nav::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #c3f73a, transparent);
+            opacity: 0.6;
+        }
 
-nav .container {
-    display: flex;
-    gap: 2rem;
-    justify-content: center;
-}
+        nav .container {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            align-items: center; /* Center aligns elements horizontally */
+        }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    padding: 0.5rem 1.5rem;
-    border-radius: 4px;
-    transition: all 0.3s ease;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-    position: relative;
-    overflow: hidden;
-}
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            text-align: center; /* Ensures text stays centered within block */
+        }
 
-nav a::before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 0;
-    height: 2px;
-    background-color: #c3f73a;
-    transition: all 0.3s ease;
-    transform: translateX(-50%);
-}
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: #c3f73a;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
 
-nav a:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: white;
-    transform: translateY(-2px);
-}
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: white;
+            transform: translateY(-2px);
+        }
 
-nav a:hover::before {
-    width: 100%;
-}
+        nav a:hover::before {
+            width: 100%;
+        }
 
-/* Active/current page styling - add 'active' class to current page link */
-nav a.active {
-    color: white;
-    background-color: rgba(255, 255, 255, 0.08);
-}
+        /* Active/current page styling */
+        nav a.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.08);
+        }
 
-nav a.active::after {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 4px;
-    height: 4px;
-    background-color: #c3f73a;
-    border-radius: 50%;
-    box-shadow: 0 0 8px #c3f73a;
-}
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background-color: #c3f73a;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #c3f73a;
+        }
 
         .container {
             max-width: 1100px;
@@ -287,7 +289,7 @@ nav a.active::after {
             font-size: 0.9rem;
         }
 
-        @media (max-width: 768px) {
+@media (max-width: 768px) {
             h1 {
                 font-size: 2rem;
             }
@@ -305,18 +307,16 @@ nav a.active::after {
                 padding: 0 1rem;
             }
 
+            /* Cleaned up and combined nav container rule */
             nav .container {
                 flex-direction: column;
                 gap: 0.5rem;
                 justify-content: center;
+                align-items: center; /* Completely centers the stacked text on mobile */
             }
 
             .features-grid {
                 grid-template-columns: 1fr;
-            }
-
-            .chart-wrapper {
-                height: 300px;
             }
         }
     </style>
@@ -334,10 +334,11 @@ nav a.active::after {
 
     <nav>
         <div class="container">
-            <a href="index.html">Home</a>
+            <a href="index.html" class="active">Home</a>
             <a href="rules.html">Competition Rules</a>
             <a href="driverratings.html">Driver Ratings</a>
-            <a href="2026-porsche-cup.html">2026 Porsche Cup Season</a>
+            <a href="current.html">Current Season</a>
+            <a href="podium.html">Past Season Champions</a>
             <a href="application.html">Driver Application</a>
         </div>
     </nav>

@@ -20,6 +20,14 @@ After a workflow run completes:
 
 Artifacts are retained for 30 days.
 
+## Website
+
+`website/` is the league site. The **Deploy Website** workflow publishes it to GitHub Pages whenever `website/` changes on `main`.
+
+When a push to `main` rescores the config that `configs/gpt/current` points to, **Compute Standings** copies that season's latest combined standings and ELO tables to `website/standings_latest.html` and `website/elo_race_latest.html`, commits them to `main`, and **Deploy Website** republishes the site once it finishes. Penalties and other config edits still go through a reviewed PR; merging it is what updates the site.
+
+To host on Pages, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+
 ## Secrets Setup (repo admins)
 
 The scoring tool requires API credentials. A repo admin must add the following secrets under **Settings → Secrets and variables → Actions**:

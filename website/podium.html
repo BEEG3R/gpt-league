@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grand Prix Tour - Hall of Champions</title>
+	
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: white;
+            padding: 3rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            background: linear-gradient(to right, #0a0a0a 0%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        nav::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #c3f73a, transparent);
+            opacity: 0.6;
+        }
+
+
+nav .container {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    align-items: center; /* Add this to align items vertically in the navbar */
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    text-align: center; /* Add this to ensure text is centered inside the link box */
+}
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: #c3f73a;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        nav a.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background-color: #c3f73a;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #c3f73a;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+            color: #c3f73a;
+        }
+
+        main {
+            background: white;
+            margin: 2rem auto;
+            padding: 3rem 2rem;
+            max-width: 1100px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        /* Filter Navigation Buttons */
+        .season-filter-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .filter-btn {
+            background-color: #f0f0f0;
+            color: #1a1a1a;
+            border: 2px solid transparent;
+            padding: 0.6rem 1.5rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            background-color: #1a1a1a;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .filter-btn.active-filter {
+            background-color: #1a1a1a;
+            color: white;
+            border-color: #c3f73a;
+        }
+
+        /* Season Content Wrapper (Hidden by default) */
+        .season-content {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .season-content.active-season {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            color: #000000;
+            font-size: 2rem;
+			margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #c3f73a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h3 {
+            color: #1a1a1a;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .celebration-statement {
+            background: #c3f73a;
+            color: #000000;
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 15px rgba(195, 247, 58, 0.3);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* 50/50 CSS Grid Layout with Full Width Champion */
+        .podium-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+
+        /* Historical layout for solo champions */
+        .historical-container {
+            display: flex;
+            justify-content: center;
+            margin: 2.5rem 0;
+        }
+
+        .podium-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-bottom: 4px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .historical-container .podium-card {
+            max-width: 650px;
+        }
+
+        .podium-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pos-1 { 
+            grid-column: 1 / -1; 
+            border-bottom-color: #ffd700; 
+            background: #fffdf5; 
+        }
+        
+        .pos-2 { border-bottom-color: #c0c0c0; }
+        .pos-3 { border-bottom-color: #cd7f32; }
+
+        .car-image-wrapper {
+            width: 100%;
+            background: #1a1a1a;
+            position: relative;
+            padding-top: 50%;
+            overflow: hidden;
+        }
+
+        .pos-1 .car-image-wrapper,
+        .historical-container .car-image-wrapper {
+            padding-top: 40%;
+        }
+
+        .car-image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .podium-card:hover .car-image-wrapper img {
+            transform: scale(1.03);
+        }
+
+        .driver-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            color: #000;
+        }
+
+        .badge-p1 { background-color: #ffd700; box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4); }
+        .badge-p2 { background-color: #e0e0e0; }
+        .badge-p3 { background-color: #cd7f32; color: #fff; }
+
+        .driver-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.25rem;
+        }
+
+        .pos-1 .driver-name,
+        .historical-container .driver-name {
+            font-size: 1.8rem;
+        }
+
+        /* Clean Text Standings list for historical data */
+        .text-standings-box {
+            max-width: 650px;
+            margin: 2rem auto 0 auto;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            padding: 1.5rem;
+        }
+
+        .text-standings-list {
+            list-style: none;
+        }
+
+        .text-standings-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #eef0f2;
+        }
+
+        .text-standings-item:last-child {
+            border-bottom: none;
+        }
+
+        .text-rank {
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            padding: 0.15rem 0.6rem;
+            border-radius: 4px;
+            min-width: 40px;
+            text-align: center;
+        }
+        .rank-p2 { background-color: #e0e0e0; color: #333; }
+        .rank-p3 { background-color: #cd7f32; color: #fff; }
+
+        .text-name {
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 1.1rem;
+        }
+
+        /* Standings Image Display Wrapper */
+        .standings-display-wrapper {
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .standings-display-wrapper img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .tagline { font-size: 1.1rem; }
+            main { padding: 2rem 1.5rem; margin: 1rem; }
+            .container { padding: 0 1rem; }
+            nav .container { flex-direction: column; gap: 0.5rem; }
+
+            .podium-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .pos-1 .car-image-wrapper, 
+            .car-image-wrapper,
+            .historical-container .car-image-wrapper {
+                padding-top: 56.25%;
+            }
+
+            .pos-1 .driver-name,
+            .historical-container .driver-name {
+                font-size: 1.4rem;
+            }
+            .season-filter-nav { gap: 0.5rem; }
+            .filter-btn { padding: 0.5rem 1rem; font-size: 0.9rem; }
+            .standings-display-wrapper { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container hero" style="display: flex; align-items: center; justify-content: center; gap: 2rem;">
+        <img src="GPT Globe.png" alt="GPT Logo" style="max-width: 150px;">
+        <div>
+            <h1>The Grand Prix Tour</h1>
+            <p class="tagline">League Hall of Champions</p>
+        </div>
+    </div>
+</header>
+<nav>
+    <div class="container">
+        <a href="index.html">Home</a>
+        <a href="rules.html">Competition Rules</a>
+        <a href="driverratings.html">Driver Ratings</a>
+        <a href="current.html">Current Season</a>
+        <a href="podium.html" class="active">Past Season Champions</a>
+        <a href="application.html">Driver Application</a>
+    </div>
+</nav>
+
+<main>
+    <div class="season-filter-nav">
+        <button class="filter-btn active-filter" onclick="switchSeason('pcup2026')">2026 H1 Porsche Cup</button>
+        <button class="filter-btn" onclick="switchSeason('gt42025')">2025 H2 GT4</button>
+        <button class="filter-btn" onclick="switchSeason('lmp22025')">2025 H1 LMP2</button>
+        <button class="filter-btn" onclick="switchSeason('gt32024')">2024 GT3</button>
+    </div>
+
+    <div id="pcup2026" class="season-content active-season">
+        <div class="celebration-statement">
+            🏆 2026 H1 PORSCHE CUP CHAMPIONS 🏆
+        </div>
+
+        <section>
+            <h2>Platinum Class Podium</h2>
+            <div class="podium-container">
+                <div class="podium-card pos-1">
+                    <div class="car-image-wrapper">
+                        <img src="cobb.png" alt="Austin Cobb's Car" onerror="this.style.display='none'; this.parentNode.style.background='#222';">
+                    </div>
+                    <div class="driver-info">
+                        <span class="badge badge-p1">🏆 P1 Champion</span>
+                        <div class="driver-name">Austin Cobb</div>
+                    </div>
+                </div>
+                <div class="podium-card pos-2">
+                    <div class="car-image-wrapper">
+                        <img src="grado.png" alt="Logan Grado's Car" onerror="this.style.display='none'; this.parentNode.style.background='#222';">
+                    </div>
+                    <div class="driver-info">
+                        <span class="badge badge-p2">P2 Runner-Up</span>
+                        <div class="driver-name">Logan Grado</div>
+                    </div>
+                </div>
+                <div class="podium-card pos-3">
+                    <div class="car-image-wrapper">
+                        <img src="cyphers.png" alt="Derek Cyphers' Car" onerror="this.style.display='none'; this.parentNode.style.background='#222';">
+                    </div>
+                    <div class="driver-info">
+                        <span class="badge badge-p3">P3 Third Place</span>
+                        <div class="driver-name">Derek Cyphers</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Gold Class Podium</h2>
+            <div class="podium-container">
+                <div class="podium-card pos-1">
+                    <div class="car-image-wrapper">
+                        <img src="fernandes.png" alt="David Fernandes' Car" onerror="this.style.display='none'; this.parentNode.style.background='#222';">
+                    </div>
+                    <div class="driver-info">
+                        <span class="badge badge-p1">🏆 P1 Champion</span>
+                        <div class="driver-name">David Fernandes</div>
+                    </div>
+                </div>
+                <div class="podium-card pos-2">
+                    <div class="car-image-wrapper">
+                        <img src="franznick.png" alt="James Franznick's Car" onerror="this.style.display='none'; this.parentNode.style.background='#222';">
+                    </div>
+                    <div class="driver-info">
+                        <span class="badge badge-p2">P2 Runner-Up</span>
+                        <div class="driver-name">James Franznick</div>
+                    </div>
+                </div>
+                <div class="podium-card pos-3">
+                    <div class="car-image-wrapper">
+                        <img src="wolfe.png" alt="William Wolfe's Car" onerror="this.style.display='none'; this.parentNode.style.background='#222';">
+                    </div>
+                    <div class="driver-info">
+                        <span class="badge badge-p3">P3 Third Place</span>
+                        <div class="driver-name">William Wolfe</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="gt42025" class="season-content">
+        <div class="celebration-statement">
+            🏆 2025 H2 GT4 CHAMPIONS 🏆
+        </div>
+        <section>
+            <h2>Season Champion</h2>
+            <div class="historical-container">
+                <div class="podium-card pos-1">
+                    <div class="car-image-wrapper">
+                        <img src="siddallgt4.png" alt="Matthew Siddall's GT4 Car" onerror="this.style.display='none'; this.parentNode.style.background='#222';">
+                    </div>
+                    <div class="driver-info">
+                        <span class="badge badge-p1">🏆 P1 Champion</span>
+                        <div class="driver-name">Matthew Siddall</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-standings-box">
+                <h3 style="text-align: center; margin-bottom: 1rem; font-size: 1.1rem; color: #555;">Additional Podium Finishers</h3>
+                <ul class="text-standings-list">
+                    <li class="text-standings-item">
+                        <span class="text-name">Ross Yost</span>
+                        <span class="text-rank rank-p2">P2</span>
+                    </li>
+                    <li class="text-standings-item">
+                        <span class="text-name">Thomas Ewing</span>
+                        <span class="text-rank rank-p3">P3</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="standings-display-wrapper">
+                <h3>Final Season Standings</h3>
+                <img src="2025 GT4 Standings.png" alt="2025 H2 GT4 Final Standings Table" onerror="this.parentNode.style.display='none';">
+            </div>
+        </section>
+    </div>
+
+    <div id="lmp22025" class="season-content">
+        <div class="celebration-statement">
+            🏆 2025 H1 LMP2 CHAMPIONS 🏆
+        </div>
+        <section>
+            <h2>Season Champion</h2>
+            <div class="historical-container">
+                <div class="podium-card pos-1">
+                    <div class="car-image-wrapper">
+                        <img src="cypherslmp2.png" alt="Derek Cyphers' LMP2 Car" onerror="this.style.display='none'; this.parentNode.style.background='#222';">
+                    </div>
+                    <div class="driver-info">
+                        <span class="badge badge-p1">🏆 P1 Champion</span>
+                        <div class="driver-name">Derek Cyphers</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-standings-box">
+                <h3 style="text-align: center; margin-bottom: 1rem; font-size: 1.1rem; color: #555;">Additional Podium Finishers</h3>
+                <ul class="text-standings-list">
+                    <li class="text-standings-item">
+                        <span class="text-name">Matthew Siddall</span>
+                        <span class="text-rank rank-p2">P2</span>
+                    </li>
+                    <li class="text-standings-item">
+                        <span class="text-name">Lennie Holland</span>
+                        <span class="text-rank rank-p3">P3</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="standings-display-wrapper">
+                <h3>Final Season Standings</h3>
+                <img src="2025 Standings LMP2.png" alt="2025 H1 LMP2 Final Standings Table" onerror="this.parentNode.style.display='none';">
+            </div>
+        </section>
+    </div>
+
+    <div id="gt32024" class="season-content">
+        <div class="celebration-statement">
+            🏆 2024 GT3 CHAMPIONS 🏆
+        </div>
+        <section>
+            <h2>Season Champion</h2>
+            <div class="historical-container">
+                <div class="podium-card pos-1">
+                    <div class="car-image-wrapper">
+                        <img src="cyphersgt32024.png" alt="Derek Cyphers' GT3 Car" onerror="this.style.display='none'; this.parentNode.style.background='#222';">
+                    </div>
+                    <div class="driver-info">
+                        <span class="badge badge-p1">🏆 P1 Champion</span>
+                        <div class="driver-name">Derek Cyphers</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-standings-box">
+                <h3 style="text-align: center; margin-bottom: 1rem; font-size: 1.1rem; color: #555;">Additional Podium Finishers</h3>
+                <ul class="text-standings-list">
+                    <li class="text-standings-item">
+                        <span class="text-name">Ross Yost</span>
+                        <span class="text-rank rank-p2">P2</span>
+                    </li>
+                    <li class="text-standings-item">
+                        <span class="text-name">Jesse Lyon</span>
+                        <span class="text-rank rank-p3">P3</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="standings-display-wrapper">
+                <h3>Final Season Standings</h3>
+                <img src="2024 standings.png" alt="2024 GT3 Final Standings Table" onerror="this.parentNode.style.display='none';">
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 GPT League. All rights reserved.</p>
+</footer>
+
+<script>
+    function switchSeason(seasonId) {
+        // 1. Hide all season elements by removing active class
+        const contents = document.querySelectorAll('.season-content');
+        contents.forEach(content => {
+            content.classList.remove('active-season');
+        });
+
+        // 2. Deactivate styling on all filter buttons
+        const buttons = document.querySelectorAll('.filter-btn');
+        buttons.forEach(btn => {
+            btn.classList.remove('active-filter');
+        });
+
+        // 3. Show the targeted season
+        const activeTarget = document.getElementById(seasonId);
+        if(activeTarget) {
+            activeTarget.classList.add('active-season');
+        }
+
+        // 4. Highlight the clicked button
+        const clickedButton = Array.from(buttons).find(btn => btn.getAttribute('onclick').includes(seasonId));
+        if(clickedButton) {
+            clickedButton.classList.add('active-filter');
+        }
+    }
+</script>
+</body>
+</html>
