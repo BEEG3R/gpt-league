@@ -13,7 +13,7 @@ jobs:
   score:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write  # commit refreshed website tables on push to main
       pull-requests: write
     steps:
       - uses: actions/checkout@v4
@@ -66,6 +66,39 @@ jobs:
           name: standings
           path: out/
           retention-days: 30
+
+      - name: Publish current season tables to website
+        if: github.event_name == 'push' && steps.changed.outputs.list != ''
+        env:
+          CHANGED: ${{ steps.changed.outputs.list }}
+        run: |
+          # Only the season configs/gpt/current points to feeds the website;
+          # edits to past seasons must not replace this season's tables.
+          current=$(realpath --relative-to=. "$(readlink -f configs/gpt/current)")
+          if ! grep -qxF "$current" <<< "$CHANGED"; then
+            echo "$current not rescored in this push; website unchanged."
+            exit 0
+          fi
+          name=$(basename "$current" .jsonnet)
+          pdf="out/$name/pdf"
+          race=$(ls "$pdf" | sed -nE 's/^standings_race_([0-9]+)\.html$/\1/p' | sort -n | tail -1)
+          if [ -z "$race" ]; then
+            echo "No races scored yet for $name; website unchanged."
+            exit 0
+          fi
+          cp "$pdf/standings_race_$race.html" website/standings_latest.html
+          cp "$pdf/elo_race_$race.html" website/elo_race_latest.html
+          if git diff --quiet -- website; then
+            echo "Website tables already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add website/standings_latest.html website/elo_race_latest.html
+          git commit -m "Update website standings: $name after race $race"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
 
       - name: Comment standings link on PR
         if: github.event_name == 'pull_request'
