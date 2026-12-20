@@ -50,6 +50,7 @@ nav .container {
     display: flex;
     gap: 2rem;
     justify-content: center;
+    align-items: center; /* Add this to align items vertically in the navbar */
 }
 
 nav a {
@@ -62,6 +63,7 @@ nav a {
     letter-spacing: 0.5px;
     position: relative;
     overflow: hidden;
+    text-align: center; /* Add this to ensure text is centered inside the link box */
 }
 
 nav a::before {
@@ -309,20 +311,37 @@ button[type="submit"]:hover {
     }
 
     /* Mobile adjustments */
-    @media (max-width: 768px) {
-        h1 {
-            font-size: 2rem;
-        }
+@media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
 
-        main {
-            padding: 2rem 1.5rem;
-            margin: 1rem;
-        }
+            .tagline {
+                font-size: 1.1rem;
+            }
 
-        .container {
-            padding: 0 1rem;
+            main {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            /* Cleaned up and combined nav container rule */
+            nav .container {
+                flex-direction: column;
+                gap: 0.5rem;
+                justify-content: center;
+                align-items: center; /* Completely centers the stacked text on mobile */
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
         }
-    }
+    </style>
 </style>
 </head>
 
@@ -338,13 +357,14 @@ button[type="submit"]:hover {
 </header>
 
 <nav>
-        <div class="container">
-            <a href="index.html">Home</a>
-            <a href="rules.html">Competition Rules</a>
-			<a href="driverratings.html">Driver Ratings</a>
-			<a href="2026-porsche-cup.html">2026 Porsche Cup Season</a>
-			<a href="application.html">Driver Application</a>
-        </div>
+            <div class="container">
+        <a href="index.html">Home</a>
+        <a href="rules.html">Competition Rules</a>
+        <a href="driverratings.html">Driver Ratings</a>
+        <a href="current.html">Current Season</a>
+        <a href="podium.html">Past Season Champions</a>
+        <a href="application.html">Driver Application</a>
+    </div>
     </nav>
 
 <main>
@@ -358,11 +378,7 @@ button[type="submit"]:hover {
 		</ul>
 		
 
-<form name="gpt-irr-review"
-      method="POST"
-      data-netlify="true"
-      data-netlify-recaptcha="true"
-      action="successirt.html">
+<form name="gpt-irr-review" method="POST" data-netlify="true" data-netlify-recaptcha="true" action="successirt.html">
 
     <input type="hidden" name="form-name" value="gpt-irr-review" />
 

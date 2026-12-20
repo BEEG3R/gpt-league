@@ -44,23 +44,25 @@
             opacity: 0.6;
         }
 
-        nav .container {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-        }
+nav .container {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    align-items: center; /* Add this to align items vertically in the navbar */
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            padding: 0.5rem 1.5rem;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            position: relative;
-            overflow: hidden;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    text-align: center; /* Add this to ensure text is centered inside the link box */
+}
 
         nav a::before {
             content: '';
@@ -351,6 +353,20 @@
             text-align: left;
         }
 
+        .standings-table .class-col {
+            font-weight: 700;
+            text-align: center;
+            width: 60px;
+        }
+
+        .standings-table .class-platinum {
+            color: #6b7280;
+        }
+
+        .standings-table .class-gold {
+            color: #c9a84c;
+        }
+
         .standings-table .race-col {
             color: #666;
             font-style: italic;
@@ -410,14 +426,26 @@
                 grid-template-columns: 1fr;
             }
 
-            .standings-table {
-                font-size: 0.85rem;
-            }
+            .standings-table .class-col {
+    font-weight: 700;
+    text-align: center;
+    width: 50px; /* Fixed width for class */
+}
 
-            .standings-table th,
-            .standings-table td {
-                padding: 0.5rem 0.4rem;
-            }
+.standings-table .points-col {
+    font-weight: 700;
+    color: #000;
+    background-color: rgba(195, 247, 58, 0.15);
+    border-left: 2px solid #c3f73a;
+    min-width: 65px; /* Reduced min-width */
+    width: 10%; /* Give it a percentage width */
+}
+
+            /* Generic race column styling - this will apply to R1, R2, etc. */
+.standings-table th:nth-child(n+4):nth-child(-n+13),
+.standings-table td:nth-child(n+4):nth-child(-n+13) {
+    width: 7%; /* Distribute remaining width among race columns */
+}
         }
     </style>
 </head>
@@ -432,11 +460,12 @@
     </div>
 </header>
 <nav>
-    <div class="container">
+        <div class="container">
         <a href="index.html">Home</a>
         <a href="rules.html">Competition Rules</a>
         <a href="driverratings.html">Driver Ratings</a>
-        <a href="2026-porsche-cup.html">2026 Porsche Cup Season</a>
+        <a href="2026-porsche-cup.html" class="active">2026 Porsche Cup Season</a>
+        <a href="podium.html">Past Season Champions</a>
         <a href="application.html">Driver Application</a>
     </div>
 </nav>
@@ -467,29 +496,29 @@
     <div class="standings-wrapper">
         <table class="standings-table" id="displayStandings">
             <thead>
-                <tr>
-                    <th>Rank</th>
-                    <th class="name-header">Name</th>
-                    <th>R1<br/>Interlagos</th>
-                    <th>R2<br/>Road Atlanta</th>
-                    <th>R3<br/>Imola</th>
-                    <th>R4<br/>Sebring</th>
-                    <th class="major">R5<br/>Road America<br/>(Major)</th>
-                    <th>R6<br/>Adelaide</th>
-                    <th>R7<br/>The Bend</th>
-                    <th>R8<br/>Hockenheim</th>
-                    <th>R9<br/>Algarve</th>
-                    <th class="major">Suzuka<br/>Championship<br/>(Major)</th>
-                    <th>Total Points</th>
-                </tr>
-            </thead>
+    <tr>
+        <th>Rank</th>
+        <th class="name-header">Name</th>
+        <th>Class</th>
+        <th>Interlagos</th>
+        <th>Road Atlanta</th>
+        <th>Imola</th>
+        <th>Sebring</th>
+        <th class="major">Road America<br/>(Major)</th>
+        <th>Adelaide</th>
+        <th>The Bend</th>
+        <th>Hockenheim</th>
+        <th>Algarve</th>
+        <th class="major">Suzuka<br/>Championship<br/>(Major)</th>
+        <th>Total<br/>Pts</th>
+    </tr>
+</thead>
             <tbody id="standingsBody">
                 <!-- Populated by JavaScript -->
             </tbody>
         </table>
     </div>
     
-    <p class="table-note">Major races highlighted. TBD races will be announced as the season progresses.</p>
 
     <h2>Full Schedule</h2>
     <img src="2026PcupSchedule.png" alt="PCup Schedule" style="max-width: 75%; display: block; margin: 1.5rem auto;">
@@ -571,6 +600,7 @@
                     newRow.innerHTML = `
                         <td class="rank-col">${rank}</td>
                         <td class="name-col">${name}</td>
+                        <td class="class-col ${driverClass === 'G' ? 'class-gold' : 'class-platinum'}">${driverClass}</td>
                         ${raceResults.map((points, idx) => {
                             // Apply race-col class for placeholder races
                             const className = idx < raceResults.length - (totalRaceColumns - (raceEndIndex - raceStartIndex)) ? '' : 'race-col';
@@ -584,7 +614,7 @@
             });
         } catch (error) {
             console.error('Error loading standings:', error);
-            displayBody.innerHTML = '<tr><td colspan="13" style="text-align: center; padding: 2rem;">Error loading standings. Please ensure standings_latest.html is in the same directory.</td></tr>';
+            displayBody.innerHTML = '<tr><td colspan="14" style="text-align: center; padding: 2rem;">Error loading standings. Please ensure standings_latest.html is in the same directory.</td></tr>';
         }
     }
     
